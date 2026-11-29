@@ -1,7 +1,7 @@
 ---
 title: O que o estudo não mostra
 summary: Todo artigo de IA na medicina responde a uma pergunta. Quase ninguém pergunta o que ele deixa de responder. Uma série curta, com um achado recente e uma ressalva por vez.
-date: 2026-11-30
+date: 2026-11-29
 translation: false
 draft: false
 ---
