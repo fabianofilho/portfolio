@@ -54,9 +54,9 @@ T = {
     "en": {
         "html_lang": "en", "og_locale": "en_US", "hreflang": "en",
         "base": SITE + "/perspectives/", "caminho": "/perspectives/",
-        "descricao": ("Essays by Fabiano Filho, MD, on artificial intelligence in medicine: "
-                      "clinical prediction, fairness, evaluation and what it takes to use AI well in health care."),
-        "eyebrow": "Essays", "vazio": "The first essay is on its way.", "por": "By",
+        "descricao": ("Notes by Fabiano Filho, MD, on artificial intelligence in medicine: "
+                      "what studies show, what they leave out, and what it takes to use AI well in health care."),
+        "eyebrow": "Notes", "vazio": "The first note is on its way.", "por": "By",
         "atualizado": "updated", "min": "min read", "outro_idioma": "in Portuguese",
         "byline": ("Fabiano Filho (Fabiano Barcellos Filho) is a physician and data scientist who teaches AI in "
                    "medicine. PhD candidate at LABDAPS, School of Public Health, University of São Paulo. "
@@ -394,8 +394,8 @@ DESTAQUE_CSS = """<style>
     html[lang="en"] .bt-pt, html:not([lang="en"]) .bt-en { display: none; }
     @media (max-width: 720px) { .bb-sub { display: block; margin: 6px 0 0; font-size: 16px; } .bb-title { font-size: 22px; } }
   </style>"""
-SUB = {"pt": "Ensaios sobre IA na medicina", "en": "Essays on AI in medicine"}
-TODOS = {"pt": "Todos os ensaios &rarr;", "en": "All essays &rarr;"}
+SUB = {"pt": "Ensaios sobre IA na medicina", "en": "Notes on AI in medicine"}
+TODOS = {"pt": "Todos os ensaios &rarr;", "en": "All notes &rarr;"}
 
 
 def faixa_destaque(grupos, ordem, n=2):
