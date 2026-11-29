@@ -1,7 +1,7 @@
 ---
 title: EAGLE: câncer de esôfago numa tomografia que já foi feita
 summary: Um modelo lê tomografias de tórax sem contraste e detecta câncer de esôfago com 90% de sensibilidade e 98,5% de especificidade. O que ainda falta saber é se isso muda o desfecho.
-date: 2026-12-08
+date: 2026-11-29
 translation: false
 draft: false
 ---
