@@ -3,7 +3,7 @@ title: Competências de IA na graduação: o que se propõe e de onde vem
 summary: Uma revisão de escopo reuniu o que 54 estudos propõem que o estudante de medicina saiba sobre IA. A taxonomia é útil. A base é, em sua maioria, opinião.
 date: 2026-11-29
 translation: false
-draft: true
+draft: false
 ---
 **O que foi feito.** Hunt e colaboradores fizeram uma revisão de escopo (PRISMA-ScR) sobre
 as competências em inteligência artificial propostas para a graduação em medicina. A busca
