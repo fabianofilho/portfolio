@@ -3,7 +3,7 @@ title: A ferramenta acerta, e a equipe para de usar
 summary: Num pronto-socorro, um sistema de apoio à decisão com modelos de linguagem teve respostas adequadas em 99 de 100 casos revisados. A adesão caiu de 68% para 30% em quatro semanas.
 date: 2026-11-29
 translation: false
-draft: true
+draft: false
 ---
 **O que foi feito.** Leibovitch e colaboradores avaliaram, de forma prospectiva, o SHAKED,
 um sistema de apoio à decisão clínica construído sobre vários modelos de linguagem, num
