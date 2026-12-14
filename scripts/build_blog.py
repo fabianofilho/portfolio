@@ -28,6 +28,10 @@ Post com draft: true não é publicado. O botão PT/EN leva à outra versão do 
 leva ao índice do outro idioma, que lista o post no idioma em que ele existe. As duas versões se
 apontam por hreflang. O link "Perspectives" no menu da home só aparece com pelo menos um post e
 segue o idioma escolhido na home.
+
+Páginas fixas (fora do blog) vêm de paginas/<slug>.<pt|en>.md e saem em /<slug>/, com o mesmo
+visual. Cabeçalho: title, summary, date, nav (rótulo no menu), pair (o slug da versão no outro idioma) e services (lista
+separada por vírgula para o JSON-LD). Entram no sitemap.
 """
 import datetime as dt
 import html
@@ -40,6 +44,7 @@ import markdown
 
 RAIZ = Path(__file__).resolve().parent.parent
 POSTS = RAIZ / "posts"
+PAGINAS = RAIZ / "paginas"
 SAIDA = RAIZ / "perspectives"
 SITE = "https://fabianofilho.com"
 NOME_BLOG = "Perspectives"
@@ -47,6 +52,7 @@ PESSOA = SITE + "/#person"
 MARCA_INI, MARCA_FIM = "<!-- blog-nav:inicio -->", "<!-- blog-nav:fim -->"
 ARQ_NOME = re.compile(r"^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.(pt|en))?\.md$")
 IDIOMAS = ("en", "pt")
+PAG_NOME = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*)\.(pt|en)\.md$")
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
          "setembro", "outubro", "novembro", "dezembro"]
 
@@ -184,7 +190,7 @@ document.getElementById('theme-btn').addEventListener('click',function(){var d=!
 var l=document.getElementById('lang-btn');l.addEventListener('click',function(){try{localStorage.setItem('lang',l.getAttribute('data-lang'))}catch(e){}});})();</script>"""
 
 
-def pagina(lang, titulo, descricao, url, jsonld, corpo, troca, alternativos, og_tipo="website", extra_head=""):
+def pagina(lang, titulo, descricao, url, jsonld, corpo, troca, alternativos, og_tipo="website", extra_head="", nav_extra=None):
     """troca: URL do botão PT/EN. alternativos: {lang: url} para o hreflang (vazio se só há um idioma)."""
     e, t = html.escape, T[lang]
     alt = ""
@@ -192,6 +198,8 @@ def pagina(lang, titulo, descricao, url, jsonld, corpo, troca, alternativos, og_
         alt = "".join(f'  <link rel="alternate" hreflang="{T[k]["hreflang"]}" href="{v}" />\n' for k, v in alternativos.items())
         alt += f'  <link rel="alternate" hreflang="x-default" href="{alternativos.get("en", url)}" />\n'
     outro = OUTRO[lang]
+    blog_ativo = ' class="active"' if nav_extra is None else ""
+    extra_nav = f'\n      <a href="{nav_extra[0]}" class="active">{e(nav_extra[1])}</a>' if nav_extra else ""
     return f"""<!DOCTYPE html>
 <html lang="{t["html_lang"]}">
 <head>
@@ -230,7 +238,7 @@ def pagina(lang, titulo, descricao, url, jsonld, corpo, troca, alternativos, og_
     <a href="/" class="hdr-name">Barcellos Filho, F.</a>
     <nav class="hdr-nav" aria-label="Site">
       <a href="/">{t["home"]}</a>
-      <a href="{t["caminho"]}" class="active">{NOME_BLOG}</a>
+      <a href="{t["caminho"]}"{blog_ativo}>{NOME_BLOG}</a>{extra_nav}
     </nav>
     <div class="hdr-tools">
       <a class="tool-btn" id="lang-btn" href="{troca}" hreflang="{T[outro]["hreflang"]}" data-lang="{outro}" aria-label="{t["botao_aria"]}">{t["botao"]}</a>
@@ -343,7 +351,69 @@ def gera_feed(lang, grupos, ordem):
 """
 
 
-def gera_sitemap(grupos, ordem):
+def le_pagina(arq):
+    m = PAG_NOME.match(arq.name)
+    if not m:
+        raise SystemExit(f"nome fora do padrão slug.pt.md ou slug.en.md: {arq.name}")
+    texto = arq.read_text(encoding="utf-8")
+    if not texto.startswith("---\n"):
+        raise SystemExit(f"{arq.name}: falta o cabeçalho entre ---")
+    cab, corpo = texto[4:].split("\n---\n", 1)
+    meta = {}
+    for linha in cab.splitlines():
+        if linha.strip():
+            k, _, v = linha.partition(":")
+            meta[k.strip()] = v.strip()
+    for campo in ("title", "summary", "date"):
+        if not meta.get(campo):
+            raise SystemExit(f"{arq.name}: falta '{campo}' no cabeçalho")
+    return {"slug": m.group(1), "lang": m.group(2), "titulo": meta["title"], "resumo": meta["summary"],
+            "data": dt.date.fromisoformat(meta["date"]), "nav": meta.get("nav") or meta["title"], "par": meta.get("pair") or None,
+            "servicos": [x.strip() for x in meta.get("services", "").split(",") if x.strip()],
+            "html": markdown.markdown(corpo, extensions=["extra", "sane_lists"], output_format="html")}
+
+
+def carrega_paginas():
+    paginas = {}
+    for arq in sorted(PAGINAS.glob("*.md")) if PAGINAS.exists() else []:
+        p = le_pagina(arq)
+        if p["slug"] in paginas or (RAIZ / p["slug"]) in (POSTS, SAIDA, RAIZ / "scripts", RAIZ / "img"):
+            raise SystemExit(f"slug de página repetido ou reservado: {p['slug']}")
+        paginas[p["slug"]] = p
+    for p in paginas.values():
+        if p["par"] and p["par"] not in paginas:
+            raise SystemExit(f"{p['slug']}: pair '{p['par']}' não existe em paginas/")
+    return paginas
+
+
+def url_pagina(slug):
+    return f"{SITE}/{slug}/"
+
+
+def gera_pagina(p, paginas):
+    lang, t = p["lang"], T[p["lang"]]
+    url = url_pagina(p["slug"])
+    par = paginas.get(p["par"]) if p["par"] else None
+    troca = f'/{par["slug"]}/' if par else "/"
+    alternativos = {p["lang"]: url, par["lang"]: url_pagina(par["slug"])} if par else {}
+    corpo = f"""  <article>
+  <h1>{html.escape(p["titulo"])}</h1>
+  <div class="prose">
+{p["html"]}
+  </div>
+  <p class="byline">{t["byline"]}</p>
+  </article>"""
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#page", "url": url,
+          "name": p["titulo"], "description": p["resumo"], "inLanguage": t["hreflang"],
+          "dateModified": p["data"].isoformat(), "about": {"@id": PESSOA},
+          "mainEntity": {"@type": "Service", "@id": url + "#service", "name": p["titulo"],
+                         "description": p["resumo"], "url": url, "serviceType": p["servicos"],
+                         "provider": {"@id": PESSOA, "@type": "Person", "name": "Fabiano Filho", "url": SITE + "/"}}}
+    return pagina(lang, f'{p["titulo"]} · Fabiano Filho', p["resumo"], url, ld, corpo,
+                  troca=troca, alternativos=alternativos, nav_extra=(f'/{p["slug"]}/', p["nav"]))
+
+
+def gera_sitemap(grupos, ordem, paginas=None):
     marca = re.search(r"<loc>https://fabianofilho.com/</loc>\s*<lastmod>([\d-]+)</lastmod>",
                       (RAIZ / "sitemap.xml").read_text(encoding="utf-8"))
     home_mod = marca.group(1) if marca else dt.date.today().isoformat()
@@ -358,6 +428,7 @@ def gera_sitemap(grupos, ordem):
         if proprios:  # índice sem post próprio não entra no sitemap
             urls.append((T[lang]["base"], ultimo.isoformat()))
             urls += [(url_post(p["slug"], lang), p["atualizado"].isoformat()) for p in proprios]
+    urls += [(url_pagina(s), p["data"].isoformat()) for s, p in sorted((paginas or {}).items())]
     linhas = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{m}</lastmod>\n  </url>\n" for u, m in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{linhas}</urlset>\n'
 
@@ -431,8 +502,9 @@ def com_destaque(index_html, grupos, ordem):
     return index_html[:ini + len(DESTAQUE_INI)] + miolo + index_html[fim:]
 
 
-def arquivos(grupos, ordem):
-    saida = {RAIZ / "sitemap.xml": gera_sitemap(grupos, ordem),
+def arquivos(grupos, ordem, paginas=None):
+    paginas = paginas or {}
+    saida = {RAIZ / "sitemap.xml": gera_sitemap(grupos, ordem, paginas),
              RAIZ / "index.html": com_destaque(com_link_no_menu((RAIZ / "index.html").read_text(encoding="utf-8"), bool(ordem)), grupos, ordem)}
     for lang in IDIOMAS:
         pasta = SAIDA / ("pt" if lang == "pt" else "")
@@ -442,6 +514,8 @@ def arquivos(grupos, ordem):
         for lang, p in grupos[slug].items():
             pasta = SAIDA / ("pt" if lang == "pt" else "") / slug
             saida[pasta / "index.html"] = gera_post(p, grupos[slug])
+    for slug, p in paginas.items():
+        saida[RAIZ / slug / "index.html"] = gera_pagina(p, paginas)
     return saida
 
 
@@ -454,7 +528,7 @@ def pastas_de_post():
 
 def main():
     grupos, ordem = carrega()
-    saida = arquivos(grupos, ordem)
+    saida = arquivos(grupos, ordem, carrega_paginas())
     esperadas = {a.parent for a in saida if a.name == "index.html" and a.parent.parent in (SAIDA, SAIDA / "pt") and a.parent.name != "pt"}
     orfas = [d for d in pastas_de_post() if d not in esperadas]
     if "--check" in sys.argv:
