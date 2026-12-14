@@ -347,11 +347,16 @@ def gera_sitemap(grupos, ordem):
     marca = re.search(r"<loc>https://fabianofilho.com/</loc>\s*<lastmod>([\d-]+)</lastmod>",
                       (RAIZ / "sitemap.xml").read_text(encoding="utf-8"))
     home_mod = marca.group(1) if marca else dt.date.today().isoformat()
+    # A faixa de destaque da home e os dois índices listam os posts dos dois idiomas,
+    # então mudam a cada post novo, qualquer que seja a língua dele.
+    ultimo = max((p["atualizado"] for s in ordem for p in grupos[s].values()), default=None)
+    if ultimo:
+        home_mod = max(home_mod, ultimo.isoformat())
     urls = [(SITE + "/", home_mod)]
     for lang in IDIOMAS:
         proprios = [grupos[s][lang] for s in ordem if lang in grupos[s]]
         if proprios:  # índice sem post próprio não entra no sitemap
-            urls.append((T[lang]["base"], max(p["atualizado"] for p in proprios).isoformat()))
+            urls.append((T[lang]["base"], ultimo.isoformat()))
             urls += [(url_post(p["slug"], lang), p["atualizado"].isoformat()) for p in proprios]
     linhas = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{m}</lastmod>\n  </url>\n" for u, m in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{linhas}</urlset>\n'
