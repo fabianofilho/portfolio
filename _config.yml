@@ -1,0 +1,7 @@
+# O GitHub Pages roda Jekyll neste repositório. Sem esta lista, ele publicava
+# posts/*.md como /posts/<arquivo>.html (inclusive rascunhos, com draft: true),
+# e servia os .md de trabalho e os scripts. O site é só o HTML já gerado.
+exclude:
+  - posts
+  - scripts
+  - "*.md"
