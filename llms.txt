@@ -12,6 +12,7 @@ Nomes usados: Fabiano Filho; Fabiano Barcellos Filho; Fabiano Novaes Barcellos F
 - [Mentoria Med IA](https://mentoria.fabianofilho.com): programa estruturado de ML e IA para médicos, do zero ao avançado (3 formatos, até 10 módulos, cerca de 120 horas).
 - [IA.med](https://iamed.cc): artigos selecionados, podcast, aulas e ferramentas abertas sobre IA na medicina, em português. App em https://app.iamed.cc.
 - [Substack](https://fabianofilho.substack.com): textos sobre IA na medicina.
+- [Aulas, palestras e workshops](https://fabianofilho.com/palestras/): temas (IA na prática clínica, gestão de clínicas e operadoras, ML para médicos, avaliação e viés, ética e regulação), formatos e públicos. Em inglês: https://fabianofilho.com/talks/.
 
 ## Pesquisa
 
