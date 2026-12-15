@@ -1,9 +1,9 @@
 ---
 title: FAN positivo e reumatologia: um escore de risco acelera o diagnóstico?
 summary: Num estudo randomizado pragmático em um centro acadêmico, um modelo de risco no prontuário, junto com encaminhamento acelerado, encurtou o tempo até o diagnóstico de doença autoimune. É um centro só, e o desfecho é o tempo, não a evolução do paciente.
-date: 2026-12-16
+date: 2026-12-15
 translation: false
-draft: true
+draft: false
 ---
 **O que foi feito.** Barnado e colaboradores desenvolveram um modelo de predição interpretável, que usa dados de rotina do prontuário, para estimar quais pacientes com um primeiro teste de anticorpo antinuclear (FAN, ou ANA) positivo desenvolverão doença autoimune sistêmica. Num estudo randomizado pragmático de dois anos, num único sistema acadêmico, todos os pacientes com FAN positivo foram sorteados 1:1, sem relação com o escore. No grupo da intervenção, quem tinha escore de alto risco foi convidado para avaliação reumatológica acelerada. No grupo controle, o escore foi calculado e ninguém agiu sobre ele. Os dois grupos mantiveram o cuidado habitual e podiam ser encaminhados normalmente.
 
