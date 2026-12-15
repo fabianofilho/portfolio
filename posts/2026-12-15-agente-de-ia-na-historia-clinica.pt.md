@@ -1,9 +1,9 @@
 ---
 title: Um agente de IA colhendo a história clínica: o ensaio com residentes de oftalmologia
 summary: Num ensaio randomizado com 172 pacientes em um hospital oftalmológico, um agente de linguagem colheu histórias de qualidade 17,7 pontos maior que a dos residentes, mas levou 11,2 minutos contra 3,1. É um centro só, e a vantagem diminuiu quando entraram os sinais do exame ocular.
-date: 2026-12-22
+date: 2026-12-15
 translation: false
-draft: true
+draft: false
 ---
 **O que foi feito.** Luo e colaboradores projetaram um agente de linguagem para a pré-consulta, com arquitetura de dois agentes e árvores lógicas de sintomas, e o compararam com residentes de oftalmologia num ensaio randomizado. O estudo ocorreu num hospital oftalmológico terciário em Guangzhou, na China, entre 10 de maio e 10 de junho de 2025. Dos 175 pacientes abordados, com consultas não emergenciais, 172 foram randomizados 1:1 para ter a história colhida pelo agente ou pelos residentes.
 
