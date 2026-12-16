@@ -1,9 +1,9 @@
 ---
 title: MASAI: mamografia apoiada por IA não foi pior que a leitura dupla
 summary: Num ensaio sueco com 105.934 mulheres randomizadas, o rastreio apoiado por IA teve taxa de câncer de intervalo não inferior à leitura dupla padrão, com mais sensibilidade e a mesma especificidade. O ensaio mostra que a IA não foi pior, não que foi melhor.
-date: 2026-12-21
+date: 2026-12-16
 translation: false
-draft: true
+draft: false
 ---
 **O que foi feito.** Gommers e colaboradores analisaram o desfecho primário do ensaio MASAI, um estudo sueco, randomizado, de não inferioridade, populacional, com avaliação cega. As mulheres foram sorteadas 1:1 para rastreio apoiado por IA ou leitura dupla padrão sem IA. No grupo da IA, o sistema triou os exames para leitura simples ou dupla por radiologistas e apoiou a detecção. O desfecho primário foi a taxa de câncer de intervalo, com margem de não inferioridade de 20%.
 
