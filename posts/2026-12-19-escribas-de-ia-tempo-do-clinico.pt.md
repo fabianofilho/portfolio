@@ -1,9 +1,9 @@
 ---
 title: Escribas de IA e o tempo do clínico: o que 8.581 profissionais mostram
 summary: Num estudo com 8.581 clínicos de cinco centros acadêmicos americanos, a adoção de escribas de IA foi associada a 16,0 minutos a menos de documentação a cada 8 horas de agenda e a um pouco mais de consultas por semana. O estudo é observacional, e os autores chamam o ganho de modesto.
-date: 2026-12-17
+date: 2026-12-19
 translation: false
-draft: true
+draft: false
 ---
 **O que foi feito.** Rotenstein e colaboradores analisaram dados de uso do prontuário eletrônico de 8.581 clínicos em cinco centros acadêmicos americanos. Desses, 1.809 adotaram um escriba de IA, que ouve a consulta e rascunha a nota. A adoção foi decidida pelos próprios médicos em 4 dos 5 centros. Os autores compararam antes e depois, entre adotantes e não adotantes, numa análise de diferença em diferenças. O tempo foi normalizado para 8 horas de atendimento agendado.
 
