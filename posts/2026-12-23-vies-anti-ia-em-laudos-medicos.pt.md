@@ -3,7 +3,7 @@ title: Viés anti-IA: o mesmo laudo parece menos confiável quando se diz que fo
 summary: Num experimento online com 126 estudantes, laudos médicos escritos por médicos foram avaliados como menos confiáveis quando os participantes foram falsamente informados de que vinham de um LLM. Empatia não mudou, e a formação do avaliador não alterou o efeito.
 date: 2026-12-23
 translation: false
-draft: true
+draft: false
 ---
 **O que foi feito.** Laupichler e colaboradores fizeram um experimento online em dois centros com 126 estudantes, da área da saúde e de outras áreas. Os participantes avaliaram laudos médicos. Metade foi informada, de forma falsa, de que os textos tinham sido gerados por um modelo de linguagem (LLM). A outra metade foi informada, corretamente, de que os laudos tinham sido escritos por médicos.
 

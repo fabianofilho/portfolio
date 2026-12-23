@@ -6,7 +6,14 @@
   <atom:link href="https://fabianofilho.com/perspectives/pt/feed.xml" rel="self" type="application/rss+xml" />
   <description>Ensaios de Fabiano Filho, médico, sobre inteligência artificial na medicina: predição clínica, justiça algorítmica, avaliação e o que é preciso para usar IA bem na saúde.</description>
   <language>pt-BR</language>
-  <lastBuildDate>Sat, 19 Dec 2026 09:00:00 -0300</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 09:00:00 -0300</lastBuildDate>
+  <item>
+    <title>Viés anti-IA: o mesmo laudo parece menos confiável quando se diz que foi escrito por um modelo de linguagem</title>
+    <link>https://fabianofilho.com/perspectives/pt/vies-anti-ia-em-laudos-medicos/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/pt/vies-anti-ia-em-laudos-medicos/</guid>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 -0300</pubDate>
+    <description>Num experimento online com 126 estudantes, laudos médicos escritos por médicos foram avaliados como menos confiáveis quando os participantes foram falsamente informados de que vinham de um LLM. Empatia não mudou, e a formação do avaliador não alterou o efeito.</description>
+  </item>
   <item>
     <title>Escribas de IA e o tempo do clínico: o que 8.581 profissionais mostram</title>
     <link>https://fabianofilho.com/perspectives/pt/escribas-de-ia-tempo-do-clinico/</link>
