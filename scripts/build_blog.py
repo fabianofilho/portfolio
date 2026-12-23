@@ -13,7 +13,8 @@ Cada post tem uma versão por idioma, com o mesmo slug:
     posts/AAAA-MM-DD-slug.md       inglês   -> /perspectives/slug/
     posts/AAAA-MM-DD-slug.pt.md    português -> /perspectives/pt/slug/
 
-Qualquer uma pode ser o original e a outra a tradução; basta existir uma. Cabeçalho simples:
+Qualquer uma pode ser o original e a outra a tradução. Post publicado precisa das duas: sem uma delas o
+gerador para com erro. Cabeçalho simples:
 
     ---
     title: Why calibration matters more than accuracy
@@ -24,8 +25,7 @@ Qualquer uma pode ser o original e a outra a tradução; basta existir uma. Cabe
     ---
     Texto em Markdown.
 
-Post com draft: true não é publicado. O botão PT/EN leva à outra versão do mesmo texto; sem tradução,
-leva ao índice do outro idioma, que lista o post no idioma em que ele existe. As duas versões se
+Post com draft: true não é publicado. O botão PT/EN leva à outra versão do mesmo texto. As duas versões se
 apontam por hreflang. O link "Perspectives" no menu da home só aparece com pelo menos um post e
 segue o idioma escolhido na home.
 
@@ -125,6 +125,10 @@ def carrega():
         if p["lang"] in grupos.setdefault(p["slug"], {}):
             raise SystemExit(f"slug repetido no mesmo idioma: {p['slug']} ({p['lang']})")
         grupos[p["slug"]][p["lang"]] = p
+    faltam = [f"{slug} (falta {', '.join(k for k in IDIOMAS if k not in v)})" for slug, v in grupos.items() if len(v) < len(IDIOMAS)]
+    if faltam:
+        raise SystemExit("post publicado precisa das versões em inglês e português, com draft: false nas duas:\n  "
+                         + "\n  ".join(faltam))
     def data_de(slug):
         return min(v["data"] for v in grupos[slug].values())
     return grupos, sorted(grupos, key=data_de, reverse=True)

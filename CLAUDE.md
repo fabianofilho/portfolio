@@ -23,6 +23,7 @@ Branch padrão: master (não main). Push em master publica o site em produção.
 - README.md é o perfil do GitHub, não documentação do repo.
 
 ## Decisões
+- Todo post do Perspectives sai em inglês e português: `AAAA-MM-DD-slug.md` e `AAAA-MM-DD-slug.pt.md`, mesmo slug e mesma data, `translation: true` na tradução. O build para com erro se faltar uma versão publicada (decisão de 23/12/2026).
 - Depois de editar posts/*.md, rodar `uv run scripts/build_blog.py` e commitar o gerado junto.
 - Mudou cargo, número de publicações ou data no index.html: conferir também README.md, llms.txt e o JSON-LD do head.
 - Português com acentos, sem travessões, sem aspas tipográficas, sem reticências Unicode (site, posts e commits).

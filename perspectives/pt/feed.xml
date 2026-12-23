@@ -71,11 +71,25 @@
     <description>Todo artigo de IA na medicina responde a uma pergunta. Quase ninguém pergunta o que ele deixa de responder. Uma série curta, com um achado recente e uma ressalva por vez.</description>
   </item>
   <item>
+    <title>O ranking que não sobreviveu a uma nova semente</title>
+    <link>https://fabianofilho.com/perspectives/pt/a-new-seed/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/pt/a-new-seed/</guid>
+    <pubDate>Sat, 31 Oct 2026 09:00:00 -0300</pubDate>
+    <description>Em abril, um método de multicalibração ficou em primeiro na nossa comparação. Um argumento trocado na divisão dos dados o deixou em último. O que quarenta partições mostraram, e o que mudou no jeito como relato uma comparação.</description>
+  </item>
+  <item>
     <title>O artigo ficou barato</title>
     <link>https://fabianofilho.com/perspectives/pt/the-paper-got-cheap/</link>
     <guid isPermaLink="true">https://fabianofilho.com/perspectives/pt/the-paper-got-cheap/</guid>
     <pubDate>Sat, 24 Oct 2026 09:00:00 -0300</pubDate>
     <description>Uma rejeição no mesmo dia, um editor de franqueza incomum e o que aprendi com isso: com agentes de IA, o benchmark, as figuras e o texto ficaram baratos. A pergunta, não.</description>
+  </item>
+  <item>
+    <title>O teto das variáveis</title>
+    <link>https://fabianofilho.com/perspectives/pt/the-feature-ceiling/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/pt/the-feature-ceiling/</guid>
+    <pubDate>Wed, 01 Apr 2026 09:00:00 -0300</pubDate>
+    <description>Sete modelos de diabetes, de uma regressão logística a um ensemble ajustado, chegaram todos à mesma AUC. O que esse empate diz sobre os dados, e por que o próximo mês de trabalho pertence às variáveis.</description>
   </item>
 </channel>
 </rss>
