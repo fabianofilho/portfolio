@@ -6,7 +6,70 @@
   <atom:link href="https://fabianofilho.com/perspectives/feed.xml" rel="self" type="application/rss+xml" />
   <description>Notes by Fabiano Filho, MD, on artificial intelligence in medicine: what studies show, what they leave out, and what it takes to use AI well in health care.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 31 Oct 2026 09:00:00 -0300</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 09:00:00 -0300</lastBuildDate>
+  <item>
+    <title>Anti-AI bias: the same report seems less reliable when it is said to come from a language model</title>
+    <link>https://fabianofilho.com/perspectives/vies-anti-ia-em-laudos-medicos/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/vies-anti-ia-em-laudos-medicos/</guid>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 -0300</pubDate>
+    <description>In an online experiment with 126 students, medical reports written by physicians were rated as less reliable when participants were falsely told they came from an LLM. Empathy did not change, and the rater&#x27;s background did not alter the effect.</description>
+  </item>
+  <item>
+    <title>AI scribes and clinicians&#x27; time: what 8,581 professionals show</title>
+    <link>https://fabianofilho.com/perspectives/escribas-de-ia-tempo-do-clinico/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/escribas-de-ia-tempo-do-clinico/</guid>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 -0300</pubDate>
+    <description>In a study of 8,581 clinicians at five US academic centers, adopting AI scribes was associated with 16.0 fewer minutes of documentation per 8 scheduled hours and with slightly more visits per week. The study is observational, and the authors call the gain modest.</description>
+  </item>
+  <item>
+    <title>MASAI: AI-supported mammography was no worse than double reading</title>
+    <link>https://fabianofilho.com/perspectives/masai-mamografia-com-ia/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/masai-mamografia-com-ia/</guid>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 -0300</pubDate>
+    <description>In a Swedish trial with 105,934 randomized women, AI-supported screening had an interval cancer rate that was non-inferior to standard double reading, with higher sensitivity and the same specificity. The trial shows that AI was no worse, not that it was better.</description>
+  </item>
+  <item>
+    <title>An AI agent taking the clinical history: the trial against ophthalmology residents</title>
+    <link>https://fabianofilho.com/perspectives/agente-de-ia-na-historia-clinica/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/agente-de-ia-na-historia-clinica/</guid>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 -0300</pubDate>
+    <description>In a randomized trial with 172 patients at an eye hospital, a language agent took histories that scored 17.7 points higher in quality than the residents&#x27; did, but needed 11.2 minutes against 3.1. It is a single center, and the advantage shrank once the eye examination signs were added.</description>
+  </item>
+  <item>
+    <title>Positive ANA and rheumatology: does a risk score speed up the diagnosis?</title>
+    <link>https://fabianofilho.com/perspectives/aura-fan-positivo-e-reumatologia/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/aura-fan-positivo-e-reumatologia/</guid>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 -0300</pubDate>
+    <description>In a pragmatic randomized study at one academic center, a risk model in the health record, together with expedited referral, shortened the time to diagnosis of autoimmune disease. It is a single center, and the outcome is time, not how the patient fares.</description>
+  </item>
+  <item>
+    <title>EAGLE: esophageal cancer on a CT scan that was already done</title>
+    <link>https://fabianofilho.com/perspectives/eagle-rastreio-de-esofago-por-tomografia/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/eagle-rastreio-de-esofago-por-tomografia/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 -0300</pubDate>
+    <description>A model reads noncontrast chest CT scans and detects esophageal cancer with 90% sensitivity and 98.5% specificity. What we still do not know is whether that changes the outcome.</description>
+  </item>
+  <item>
+    <title>The tool gets it right, and the team stops using it</title>
+    <link>https://fabianofilho.com/perspectives/a-ferramenta-acerta-e-a-equipe-para-de-usar/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/a-ferramenta-acerta-e-a-equipe-para-de-usar/</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 -0300</pubDate>
+    <description>In an emergency department, a decision support system built on language models gave appropriate answers in 99 of 100 reviewed cases. Adoption fell from 68% to 30% in four weeks.</description>
+  </item>
+  <item>
+    <title>AI competencies in medical school: what is proposed and where it comes from</title>
+    <link>https://fabianofilho.com/perspectives/competencias-de-ia-na-graduacao/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/competencias-de-ia-na-graduacao/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 -0300</pubDate>
+    <description>A scoping review gathered what 54 studies propose that medical students should know about AI. The taxonomy is useful. Its basis is mostly opinion.</description>
+  </item>
+  <item>
+    <title>What the study does not show</title>
+    <link>https://fabianofilho.com/perspectives/o-que-o-estudo-nao-mostra/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/o-que-o-estudo-nao-mostra/</guid>
+    <pubDate>Sun, 29 Nov 2026 09:00:00 -0300</pubDate>
+    <description>Every paper on AI in medicine answers a question. Almost nobody asks what it leaves unanswered. A short series, with one recent finding and one caveat at a time.</description>
+  </item>
   <item>
     <title>The ranking that did not survive a new seed</title>
     <link>https://fabianofilho.com/perspectives/a-new-seed/</link>

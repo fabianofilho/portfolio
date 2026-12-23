@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O teto das variáveis · Fabiano Filho</title>
+  <meta name="description" content="Sete modelos de diabetes, de uma regressão logística a um ensemble ajustado, chegaram todos à mesma AUC. O que esse empate diz sobre os dados, e por que o próximo mês de trabalho pertence às variáveis." />
+  <meta name="author" content="Fabiano Filho" />
+  <link rel="canonical" href="https://fabianofilho.com/perspectives/pt/the-feature-ceiling/" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="alternate" hreflang="en" href="https://fabianofilho.com/perspectives/the-feature-ceiling/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://fabianofilho.com/perspectives/pt/the-feature-ceiling/" />
+  <link rel="alternate" hreflang="x-default" href="https://fabianofilho.com/perspectives/the-feature-ceiling/" />
+  <link rel="alternate" type="application/rss+xml" title="Perspectives · Fabiano Filho" href="https://fabianofilho.com/perspectives/pt/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fabiano Filho" />
+  <meta property="og:title" content="O teto das variáveis · Fabiano Filho" />
+  <meta property="og:description" content="Sete modelos de diabetes, de uma regressão logística a um ensemble ajustado, chegaram todos à mesma AUC. O que esse empate diz sobre os dados, e por que o próximo mês de trabalho pertence às variáveis." />
+  <meta property="og:url" content="https://fabianofilho.com/perspectives/pt/the-feature-ceiling/" />
+  <meta property="og:image" content="https://fabianofilho.com/img/og-fabiano-filho.jpg" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="O teto das variáveis · Fabiano Filho" />
+  <meta name="twitter:description" content="Sete modelos de diabetes, de uma regressão logística a um ensemble ajustado, chegaram todos à mesma AUC. O que esse empate diz sobre os dados, e por que o próximo mês de trabalho pertence às variáveis." />
+  <meta name="twitter:image" content="https://fabianofilho.com/img/og-fabiano-filho.jpg" />
+  <meta property="article:published_time" content="2026-04-01" />
+  <meta property="article:author" content="https://fabianofilho.com/" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://fabianofilho.com/perspectives/pt/the-feature-ceiling/#post", "headline": "O teto das variáveis", "description": "Sete modelos de diabetes, de uma regressão logística a um ensemble ajustado, chegaram todos à mesma AUC. O que esse empate diz sobre os dados, e por que o próximo mês de trabalho pertence às variáveis.", "url": "https://fabianofilho.com/perspectives/pt/the-feature-ceiling/", "mainEntityOfPage": "https://fabianofilho.com/perspectives/pt/the-feature-ceiling/", "datePublished": "2026-04-01", "dateModified": "2026-04-01", "inLanguage": "pt-BR", "wordCount": 900, "image": "https://fabianofilho.com/img/og-fabiano-filho.jpg", "author": {"@id": "https://fabianofilho.com/#person", "@type": "Person", "name": "Fabiano Filho", "url": "https://fabianofilho.com/"}, "publisher": {"@id": "https://fabianofilho.com/#person"}, "isPartOf": {"@id": "https://fabianofilho.com/perspectives/pt/#blog"}, "translationOfWork": {"@id": "https://fabianofilho.com/perspectives/the-feature-ceiling/#post"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark')})();</script>
+  <style>
+:root{--paper:#f6f4ee;--card:#fcfbf7;--paper-blur:rgba(246,244,238,.92);--ink:#1c1b18;--ink-3:#3b3934;--muted:#6e6a60;--rule:#dcd7cb;--rule-soft:#ebe7dd;--accent:#0f6b4f;--selection:#cfe3d9;--serif:'Source Serif 4',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--gutter:32px;color-scheme:light}
+html.dark{--paper:#161512;--card:#1d1c18;--paper-blur:rgba(22,21,18,.92);--ink:#ebe7dc;--ink-3:#bdb8ab;--muted:#969185;--rule:#35322c;--rule-soft:#282621;--accent:#5fc39c;--selection:#24493b;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+::selection{background:var(--selection)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.site-header{position:sticky;top:0;z-index:10;background:var(--paper-blur);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.hdr{max-width:1120px;margin:0 auto;padding:14px var(--gutter);display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+.hdr-name{color:var(--ink);font-weight:500;white-space:nowrap}
+.hdr-nav{margin-left:auto;display:flex;gap:4px 18px}.hdr-nav a{color:var(--muted);white-space:nowrap}.hdr-nav a:hover,.hdr-nav a.active{color:var(--ink)}
+.hdr-nav a.active{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
+.hdr-tools{display:flex;align-items:center;gap:2px;border-left:1px solid var(--rule);padding-left:14px}
+.tool-btn{all:unset;cursor:pointer;box-sizing:border-box;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);padding:4px 6px;line-height:1;display:inline-flex;align-items:center}.tool-btn:hover{color:var(--accent);text-decoration:none}
+.tool-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:720px;margin:0 auto;padding:72px var(--gutter) 96px}
+.eyebrow{margin:0 0 20px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-weight:400;font-size:44px;line-height:1.1;letter-spacing:-.01em;margin:0 0 18px}
+.lede{font-size:20px;line-height:1.55;color:var(--ink-3);margin:0 0 40px}
+main.wide{max-width:1120px}main.wide .lede{max-width:656px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{position:relative;display:flex;flex-direction:column;padding:22px 22px 18px;background:var(--card);border:1px solid var(--rule);border-radius:6px;transition:border-color .15s}
+.card:hover,.card:focus-within{border-color:var(--accent)}
+.card h2{font-weight:500;font-size:22px;line-height:1.25;margin:12px 0 10px;text-wrap:pretty}.card h2 a{color:var(--ink)}.card h2 a::after{content:"";position:absolute;inset:0;border-radius:6px}
+.card:hover h2 a{color:var(--accent);text-decoration:none}.card h2 a:focus-visible{outline:none}.card h2 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:3px}
+.card p{margin:0 0 20px;font-size:16px;line-height:1.5;color:var(--ink-3)}
+.card-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-family:var(--mono);font-size:12px;color:var(--muted)}.card-foot{margin-top:auto}
+.empty{font-family:var(--mono);font-size:13px;color:var(--muted);padding:24px 0;border-top:1px solid var(--rule)}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 40px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.prose{font-size:19px;line-height:1.7}
+.prose p{margin:0 0 1.15em}.prose h2{font-weight:500;font-size:26px;line-height:1.25;margin:1.8em 0 .6em}.prose h3{font-weight:600;font-size:20px;margin:1.6em 0 .5em}
+.prose blockquote{margin:1.4em 0;padding:4px 0 4px 20px;border-left:2px solid var(--accent);color:var(--ink-3);font-style:italic}
+.prose ul,.prose ol{padding-left:1.3em;margin:0 0 1.15em}.prose li{margin:.3em 0}
+.prose code{font-family:var(--mono);font-size:.82em;background:var(--rule-soft);padding:1px 5px}
+.prose pre{font-family:var(--mono);font-size:14px;line-height:1.6;background:var(--rule-soft);padding:16px;overflow-x:auto}.prose pre code{background:none;padding:0}
+.prose img{max-width:100%;height:auto}.prose hr{border:none;border-top:1px solid var(--rule);margin:2em 0}
+.prose table{border-collapse:collapse;width:100%;font-size:16px}.prose th,.prose td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left}
+.byline{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12.5px;line-height:1.8;color:var(--muted)}
+.ftr{max-width:1120px;margin:0 auto;padding:24px var(--gutter) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-family:var(--mono);font-size:12px;color:var(--muted);border-top:1px solid var(--rule)}
+@media (max-width:720px){:root{--gutter:20px}.hdr{flex-wrap:nowrap;gap:12px}.hdr-nav{gap:12px}.hdr-tools{padding-left:8px}main{padding-top:48px}h1{font-size:34px}.lede{font-size:18px}.prose{font-size:18px}}
+@media (max-width:420px){.hdr-nav a:first-child{display:none}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="hdr">
+    <a href="/" class="hdr-name">Barcellos Filho, F.</a>
+    <nav class="hdr-nav" aria-label="Site">
+      <a href="/">Início</a>
+      <a href="/perspectives/pt/" class="active">Perspectives</a>
+    </nav>
+    <div class="hdr-tools">
+      <a class="tool-btn" id="lang-btn" href="/perspectives/the-feature-ceiling/" hreflang="en" data-lang="en" aria-label="Read in English">EN</a>
+      <button type="button" class="tool-btn" id="theme-btn" aria-label="Alternar tema claro e escuro"><svg id="theme-icon" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <p class="eyebrow"><a href="/perspectives/pt/">Perspectives</a></p>
+  <article>
+  <h1>O teto das variáveis</h1>
+  <p class="meta">Por <a href="/">Fabiano Filho, MD</a> · <time datetime="2026-04-01">1 de abril de 2026</time> · 4 min de leitura</p>
+  <div class="prose">
+<p>Construímos um modelo para prever diabetes tipo 2 numa grande operadora de saúde que tem
+hospitais, prontos-socorros e laboratórios próprios, com um identificador único do paciente
+ligando os registros de atenção primária, emergência, hospital e laboratório. Cada janela
+de paciente trazia doze meses de história antes da data índice e 38 variáveis: treze exames
+laboratoriais, seis marcadores de comorbidade, a frequência com que a pessoa usava a rede e
+os sinais vitais. Pressão arterial, frequência cardíaca, peso e altura vieram do texto livre
+das anotações dos médicos, que extraímos com expressões regulares.</p>
+<p>Depois treinamos tudo. Uma regressão logística, uma random forest, histogram gradient
+boosting, XGBoost e LightGBM, cada um ajustado com cinquenta rodadas de busca bayesiana, um
+ensemble por votação e uma versão do melhor deles com calibração isotônica. No conjunto de
+teste, os sete chegaram a uma área sob a curva de 0,760, com o mesmo intervalo de 95%, de
+0,757 a 0,763. A regressão logística foi tão boa quanto o ensemble. Glicemia de jejum,
+histórico de hipertensão e ureia carregavam a maior parte do sinal, que é o que qualquer
+endocrinologista teria apostado.</p>
+<p>Esse empate me fez escrever um viewpoint curto para dar nome ao padrão: feature ceiling, o
+teto das variáveis. É o ponto em que a informação contida nas variáveis disponíveis define
+o limite do desempenho, qualquer que seja o algoritmo. O viewpoint foi aceito pela JMIR AI
+em setembro. A ideia é simples e, na minha experiência, as equipes quase nunca agem a
+partir dela. Quando os modelos convergem, a reação habitual é marcar mais uma rodada de
+busca de hiperparâmetros.</p>
+<p>A maioria de nós aprendeu a construir modelos de predição como um problema de engenharia.
+Escolha o algoritmo, ajuste, deixe o pipeline robusto, relate o melhor número. Tudo isso
+vale a pena, e tudo isso supõe algo que ninguém confere: que as variáveis têm informação
+suficiente sobre o desfecho. No nosso caso, tinham o suficiente para 0,76. Mais cinquenta
+tentativas no Optuna não mudariam isso, e o empate entre sete modelos era a evidência mais
+clara que teríamos.</p>
+<p>As perguntas úteis vêm antes de treinar o primeiro modelo. Quais variáveis clinicamente
+relevantes estão na base, e quais faltam porque o sistema nunca as registrou? Existe dado
+faltante que acompanha o fluxo do cuidado? A maioria dos beneficiários nunca entrou na nossa
+coorte, e o principal motivo foi a falta de um único exame de laboratório no ano anterior.
+Quem faz o exame não é uma amostra aleatória. As variáveis descrevem o paciente numa janela
+compatível com o desfecho? Doze meses de história são um olhar curto para uma doença que
+leva anos para se desenvolver. Essas perguntas tomam uma tarde. Feitas no fim, explicam o
+resultado decepcionante; feitas no começo, mudam o desenho.</p>
+<p>Elas também mostram onde está o próximo ganho. O caminho para passar de 0,76 nunca seria um
+modelo maior. Seria algo que o modelo não conseguia ver: a trajetória da glicemia ao longo
+de vários anos, as prescrições, a alimentação e a atividade física, a história familiar,
+onde a pessoa mora e quanto ganha. Parte disso provavelmente está no mesmo texto livre de
+onde tiramos a pressão arterial. Parte nunca foi registrada em lugar nenhum. Esse trabalho é
+mais lento e menos glamouroso do que ajustar modelos, e é o trabalho que move a curva.</p>
+<p>O teto é definido muito antes de alguém abrir um notebook. As variáveis que um modelo pode
+usar foram decididas anos antes por quem desenhou o formulário de admissão, escolheu quais
+medidas ganhariam um campo próprio e decidiu quais sistemas conversariam entre si. Aquela
+operadora tinha uma vantagem que falta a muitos sistemas de saúde: um identificador único
+entre atenção primária, emergência, hospital e laboratório. Onde os registros de
+mortalidade, internação e notificação foram construídos como sistemas separados, juntá-los
+ainda exige linkage probabilístico. Um modelo treinado em qualquer um dos dois herda essas
+decisões.</p>
+<p>Vi a mesma coisa de novo em agosto, num problema de outro tipo. Três modelos de previsão de
+óbitos cardiovasculares mensais, a partir de um registro público de mortalidade, terminaram
+a no máximo 0,13 ponto percentual um do outro, e nove anos a mais de história reduziram o
+erro de 1,2 a 1,7 ponto. Mais dados venceram qualquer escolha de modelo.</p>
+<p>Isso importa mais agora que os agentes fazem a maior parte da modelagem. Um agente consegue
+testar quarenta famílias de modelos numa noite e relatar o vencedor numa tabela limpa. Vai
+bater no teto mais rápido do que nós batemos, e não consegue levantá-lo. Não consegue
+acrescentar um campo que o sistema nunca registrou, nem perguntar ao médico por que o peso
+vai para a anotação e não para um campo do formulário. O empate entre modelos levava meses
+para uma equipe descobrir. Agora leva uma noite, e o que a equipe faz na manhã seguinte
+continua sendo decisão nossa.</p>
+<p>Por isso trato o teto das variáveis como um diagnóstico, feito de propósito, com uma lista
+curta de checagens na fase de desenho e um plano para o que fazer quando os modelos
+convergirem. A convergência é informação sobre os dados. Leia cedo, e gaste o próximo mês
+nas variáveis.</p>
+<p><em>O viewpoint: <a href="https://doi.org/10.2196/preprints.96900">The Feature Ceiling: Recognizing Data-Driven Performance Limits as a Diagnostic Category in Clinical Machine Learning</a>, JMIR AI, 2026 (no prelo).</em></p>
+  </div>
+  <p class="byline">Fabiano Filho (Fabiano Barcellos Filho) é médico e cientista de dados e ensina IA na medicina. Doutorando no LABDAPS, Faculdade de Saúde Pública da Universidade de São Paulo. Mais em <a href="/">fabianofilho.com</a>.</p>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="ftr">
+    <span>© 2026 Fabiano Barcellos Filho · São Paulo</span>
+    <span><a href="https://fabianofilho.com/perspectives/pt/feed.xml">RSS</a> · <a href="/">fabianofilho.com</a></span>
+  </div>
+</footer>
+<script>(function(){var r=document.documentElement,i=document.getElementById('theme-icon');
+var SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+var MOON='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+function p(){i.innerHTML=r.classList.contains('dark')?SUN:MOON}
+document.getElementById('theme-btn').addEventListener('click',function(){var d=!r.classList.contains('dark');r.classList.toggle('dark',d);try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}p()});p();
+var l=document.getElementById('lang-btn');l.addEventListener('click',function(){try{localStorage.setItem('lang',l.getAttribute('data-lang'))}catch(e){}});})();</script>
+</body>
+</html>
