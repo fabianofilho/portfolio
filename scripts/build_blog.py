@@ -139,8 +139,8 @@ def data_longa(d, lang):
 
 
 CSS = """
-:root{--paper:#f6f4ee;--paper-blur:rgba(246,244,238,.92);--ink:#1c1b18;--ink-3:#3b3934;--muted:#6e6a60;--rule:#dcd7cb;--rule-soft:#ebe7dd;--accent:#0f6b4f;--selection:#cfe3d9;--serif:'Source Serif 4',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--gutter:32px;color-scheme:light}
-html.dark{--paper:#161512;--paper-blur:rgba(22,21,18,.92);--ink:#ebe7dc;--ink-3:#bdb8ab;--muted:#969185;--rule:#35322c;--rule-soft:#282621;--accent:#5fc39c;--selection:#24493b;color-scheme:dark}
+:root{--paper:#f6f4ee;--card:#fcfbf7;--paper-blur:rgba(246,244,238,.92);--ink:#1c1b18;--ink-3:#3b3934;--muted:#6e6a60;--rule:#dcd7cb;--rule-soft:#ebe7dd;--accent:#0f6b4f;--selection:#cfe3d9;--serif:'Source Serif 4',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--gutter:32px;color-scheme:light}
+html.dark{--paper:#161512;--card:#1d1c18;--paper-blur:rgba(22,21,18,.92);--ink:#ebe7dc;--ink-3:#bdb8ab;--muted:#969185;--rule:#35322c;--rule-soft:#282621;--accent:#5fc39c;--selection:#24493b;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--accent);text-decoration:none}a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -157,11 +157,14 @@ main{max-width:720px;margin:0 auto;padding:72px var(--gutter) 96px}
 .eyebrow{margin:0 0 20px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 h1{font-weight:400;font-size:44px;line-height:1.1;letter-spacing:-.01em;margin:0 0 18px}
 .lede{font-size:20px;line-height:1.55;color:var(--ink-3);margin:0 0 40px}
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.list li{padding:24px 0;border-bottom:1px solid var(--rule-soft)}
-.list time,.list .tag{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.list h2{font-weight:500;font-size:24px;line-height:1.25;margin:6px 0 8px}.list h2 a{color:var(--ink)}.list h2 a:hover{color:var(--accent)}
-.list p{margin:0;font-size:17px;line-height:1.55;color:var(--ink-3)}
+main.wide{max-width:1120px}main.wide .lede{max-width:656px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{position:relative;display:flex;flex-direction:column;padding:22px 22px 18px;background:var(--card);border:1px solid var(--rule);border-radius:6px;transition:border-color .15s}
+.card:hover,.card:focus-within{border-color:var(--accent)}
+.card h2{font-weight:500;font-size:22px;line-height:1.25;margin:12px 0 10px;text-wrap:pretty}.card h2 a{color:var(--ink)}.card h2 a::after{content:"";position:absolute;inset:0;border-radius:6px}
+.card:hover h2 a{color:var(--accent);text-decoration:none}.card h2 a:focus-visible{outline:none}.card h2 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:3px}
+.card p{margin:0 0 20px;font-size:16px;line-height:1.5;color:var(--ink-3)}
+.card-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-family:var(--mono);font-size:12px;color:var(--muted)}.card-foot{margin-top:auto}
 .empty{font-family:var(--mono);font-size:13px;color:var(--muted);padding:24px 0;border-top:1px solid var(--rule)}
 .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 40px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
 .prose{font-size:19px;line-height:1.7}
@@ -190,7 +193,7 @@ document.getElementById('theme-btn').addEventListener('click',function(){var d=!
 var l=document.getElementById('lang-btn');l.addEventListener('click',function(){try{localStorage.setItem('lang',l.getAttribute('data-lang'))}catch(e){}});})();</script>"""
 
 
-def pagina(lang, titulo, descricao, url, jsonld, corpo, troca, alternativos, og_tipo="website", extra_head="", nav_extra=None):
+def pagina(lang, titulo, descricao, url, jsonld, corpo, troca, alternativos, og_tipo="website", extra_head="", nav_extra=None, larga=False):
     """troca: URL do botão PT/EN. alternativos: {lang: url} para o hreflang (vazio se só há um idioma)."""
     e, t = html.escape, T[lang]
     alt = ""
@@ -200,6 +203,7 @@ def pagina(lang, titulo, descricao, url, jsonld, corpo, troca, alternativos, og_
     outro = OUTRO[lang]
     blog_ativo = ' class="active"' if nav_extra is None else ""
     extra_nav = f'\n      <a href="{nav_extra[0]}" class="active">{e(nav_extra[1])}</a>' if nav_extra else ""
+    classe = ' class="wide"' if larga else ""
     return f"""<!DOCTYPE html>
 <html lang="{t["html_lang"]}">
 <head>
@@ -246,7 +250,7 @@ def pagina(lang, titulo, descricao, url, jsonld, corpo, troca, alternativos, og_
     </div>
   </div>
 </header>
-<main>
+<main{classe}>
 {corpo}
 </main>
 <footer class="site-footer">
@@ -261,17 +265,22 @@ def pagina(lang, titulo, descricao, url, jsonld, corpo, troca, alternativos, og_
 """
 
 
+def minutos_leitura(p):
+    return max(1, round(p["palavras"] / 230))
+
+
 def gera_indice(lang, grupos, ordem):
     e, t = html.escape, T[lang]
     itens = []
     for slug in ordem:
         versoes = grupos[slug]
         p = versoes.get(lang) or versoes[OUTRO[lang]]
-        aviso = "" if lang in versoes else f' <span class="tag">· {t["outro_idioma"]}</span>'
-        itens.append(f'    <li><time datetime="{p["data"]}">{data_longa(p["data"], lang)}</time>{aviso}'
+        aviso = "" if lang in versoes else f'<span>{t["outro_idioma"]}</span>'
+        itens.append(f'    <li class="card"><div class="card-meta"><time datetime="{p["data"]}">{data_longa(p["data"], lang)}</time>{aviso}</div>'
                      f'<h2><a href="{url_post(slug, p["lang"])}" hreflang="{T[p["lang"]]["hreflang"]}">{e(p["titulo"])}</a></h2>'
-                     f'<p>{e(p["resumo"])}</p></li>')
-    lista = f'  <ol class="list">\n' + "\n".join(itens) + "\n  </ol>" if itens else f'  <p class="empty">{t["vazio"]}</p>'
+                     f'<p>{e(p["resumo"])}</p>'
+                     f'<div class="card-meta card-foot"><span>{minutos_leitura(p)} {t["min"]}</span></div></li>')
+    lista = f'  <ol class="cards">\n' + "\n".join(itens) + "\n  </ol>" if itens else f'  <p class="empty">{t["vazio"]}</p>'
     corpo = f"""  <p class="eyebrow">{t["eyebrow"]}</p>
   <h1>{NOME_BLOG}</h1>
   <p class="lede">{e(t["descricao"])}</p>
@@ -285,7 +294,7 @@ def gera_indice(lang, grupos, ordem):
     extra = "" if proprios else '  <meta name="robots" content="noindex" />\n'  # sem post próprio, fora do Google
     alternativos = {k: T[k]["base"] for k in IDIOMAS}
     return pagina(lang, t["titulo_indice"], t["descricao"], t["base"], ld, corpo,
-                  troca=T[OUTRO[lang]]["caminho"], alternativos=alternativos, extra_head=extra)
+                  troca=T[OUTRO[lang]]["caminho"], alternativos=alternativos, extra_head=extra, larga=True)
 
 
 def gera_post(p, versoes):
@@ -294,13 +303,12 @@ def gera_post(p, versoes):
     outro = OUTRO[lang]
     troca = T[outro]["caminho"] + p["slug"] + "/" if outro in versoes else T[outro]["caminho"]
     alternativos = {k: url_post(p["slug"], k) for k in IDIOMAS if k in versoes}
-    minutos = max(1, round(p["palavras"] / 230))
     atual = (f' · {t["atualizado"]} <time datetime="{p["atualizado"]}">{data_longa(p["atualizado"], lang)}</time>'
              if p["atualizado"] != p["data"] else "")
     corpo = f"""  <p class="eyebrow"><a href="{t["caminho"]}">{NOME_BLOG}</a></p>
   <article>
   <h1>{e(p["titulo"])}</h1>
-  <p class="meta">{t["por"]} <a href="/">Fabiano Filho, MD</a> · <time datetime="{p["data"]}">{data_longa(p["data"], lang)}</time>{atual} · {minutos} {t["min"]}</p>
+  <p class="meta">{t["por"]} <a href="/">Fabiano Filho, MD</a> · <time datetime="{p["data"]}">{data_longa(p["data"], lang)}</time>{atual} · {minutos_leitura(p)} {t["min"]}</p>
   <div class="prose">
 {p["html"]}
   </div>
