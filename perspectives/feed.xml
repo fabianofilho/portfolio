@@ -6,7 +6,21 @@
   <atom:link href="https://fabianofilho.com/perspectives/feed.xml" rel="self" type="application/rss+xml" />
   <description>Notes by Fabiano Filho, MD, on artificial intelligence in medicine: what studies show, what they leave out, and what it takes to use AI well in health care.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 23 Dec 2026 09:00:00 -0300</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 09:00:00 -0300</lastBuildDate>
+  <item>
+    <title>An AI scribe in a Norwegian hospital: what clinicians reported about major errors</title>
+    <link>https://fabianofilho.com/perspectives/escriba-de-ia-erros-graves-hospital-noruegues/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/escriba-de-ia-erros-graves-hospital-noruegues/</guid>
+    <pubDate>Sat, 26 Dec 2026 09:00:00 -0300</pubDate>
+    <description>Over 5 weeks, 28 clinicians used a commercial AI scribe in outpatient clinics and submitted 355 evaluations. At least one major error appeared in 11.8%, none of them life-threatening, and almost half came from the speech transcript alone.</description>
+  </item>
+  <item>
+    <title>MedLog: an event log to know how AI is used in medicine</title>
+    <link>https://fabianofilho.com/perspectives/medlog-registro-universal-para-ia-medica/</link>
+    <guid isPermaLink="true">https://fabianofilho.com/perspectives/medlog-registro-universal-para-ia-medica/</guid>
+    <pubDate>Sat, 26 Dec 2026 09:00:00 -0300</pubDate>
+    <description>A paper in Nature proposes a protocol to record each interaction of an AI model with a person or workflow, inspired by syslog in computing, and applies it in four deployments in the US, Switzerland and Vietnam. It is a proposal with descriptive applications, not proof that logging improves outcomes.</description>
+  </item>
   <item>
     <title>Anti-AI bias: the same report seems less reliable when it is said to come from a language model</title>
     <link>https://fabianofilho.com/perspectives/vies-anti-ia-em-laudos-medicos/</link>
