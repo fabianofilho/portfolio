@@ -1,7 +1,7 @@
 ---
 title: MedLog: um registro de eventos para saber como a IA é usada na medicina
 summary: Um artigo na Nature propõe um protocolo de registro de cada interação de um modelo de IA com uma pessoa ou fluxo, inspirado no syslog da computação, e o aplica em quatro implantações nos EUA, na Suíça e no Vietnã. É uma proposta com aplicações descritivas, não uma prova de que o registro melhora desfechos.
-date: 2026-12-26
+date: 2026-12-28
 translation: false
 draft: false
 ---
