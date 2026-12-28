@@ -1,7 +1,7 @@
 ---
 title: MedLog: an event log to know how AI is used in medicine
 summary: A paper in Nature proposes a protocol to record each interaction of an AI model with a person or workflow, inspired by syslog in computing, and applies it in four deployments in the US, Switzerland and Vietnam. It is a proposal with descriptive applications, not proof that logging improves outcomes.
-date: 2026-12-26
+date: 2026-12-28
 translation: true
 draft: false
 ---
